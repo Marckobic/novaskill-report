@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отдел продаж NovaSkill</title>
+<meta name="description" content="Переходить ли NovaSkill на собственный отдел продаж: поток, скорость ответа, воронка, расчёт штата и план перехода.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&amp;family=Sofia+Sans+Condensed:wght@800&amp;display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#595959;--line:#d9d9d9;--soft:#f1f2ff;--warm:#2438ff;--warm-dim:#b9c0ff;--hot:#d97a00;--hot-dim:#f3cf9e;--bad:#c4002b;--ok:#0a7442;--rest:#4a4a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Golos Text",Arial,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6vw,76px);text-wrap:balance}
+h2{font-size:clamp(32px,4vw,50px);text-wrap:balance;max-width:22ch}
+p{margin:0;max-width:62ch}
+b{font-weight:600}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(48px,7vw,92px)}
+.mute{color:var(--mute);font-size:15px}
+button,.seg label{font:600 16px/1.2 "Golos Text",Arial,sans-serif}
+.cta{min-height:52px;padding:14px 24px;border:0;border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
+.cta:hover{background:var(--warm)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:8px;padding:0;margin:0;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:flex;align-items:center;min-height:44px;padding:8px 18px;cursor:pointer}
+.seg label+input+label{border-left:2px solid var(--ink)}
+.seg input:checked+label{background:var(--ink);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--warm);outline-offset:-5px}
+@media(max-width:480px){.seg{flex-wrap:nowrap}.seg label{padding:8px 11px;font-size:15px}}
+.head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,4vw,48px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:54px}
+.nav strong{font:800 24px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;margin-right:auto}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav li{flex:none}
+.nav a{display:flex;align-items:center;height:44px;padding:0 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current]{background:var(--warm);color:#fff}
+.nav a:focus-visible{outline-offset:-3px}
+@media(max-width:600px){.nav strong{display:none}.nav .wrap{padding-inline:6px}.nav a{padding:0 9px;font-size:14px}}
+</style>
+<nav class="nav" aria-label="Разделы отчёта"><div class="wrap"><strong>NovaSkill</strong><ul id="nav">
+ <li><a href="#top">Решение</a></li><li><a href="#flow">Поток</a></li><li><a href="#speed">Скорость</a></li><li><a href="#funnel">Воронка</a></li><li><a href="#staff">Штат</a></li><li><a href="#rec">План</a></li>
+</ul></div></nav>
+
+<style>
+.hero{position:relative;padding-block:clamp(28px,4vw,52px) 0;overflow:hidden}
+.hero .txt{position:relative;z-index:1;max-width:720px}
+.hero p{margin-top:20px;font-size:18px}
+.need{display:flex;flex-wrap:wrap;gap:18px 36px;margin:28px 0 30px;padding:0;list-style:none}
+.need .num{font-size:60px;color:var(--warm)}
+.need span{display:block;font-size:15px;max-width:15ch;line-height:1.3;margin-top:6px}
+.day{position:relative;height:118px;margin-top:30px}
+.low,.tower{position:absolute;bottom:0}
+.low{left:0;right:0;height:56px;background:var(--warm-dim)}
+.tower{left:77.08%;width:16.67%;height:490px;background:var(--warm)}
+.eve{position:absolute;left:77.08%;width:16.67%;bottom:490px;transform:translateY(100%);padding:20px 16px;color:#fff}
+.eve .num{font-size:80px}
+.eve span{display:block;line-height:1.35;margin-top:8px;font-size:15px}
+.rest{position:absolute;left:max(16px,4vw,calc(50vw - 590px + 4vw));bottom:17px;font-size:15px;max-width:60ch}
+.hours{position:relative;height:36px;background:var(--ink);color:#fff;font-size:14px;line-height:36px}
+.hours span{position:absolute;transform:translateX(-50%)}
+@media(max-width:1100px){
+ .hero .txt{max-width:none}
+ .day{height:290px;margin-top:8px}
+ .low{height:29px}.tower{height:256px}
+ .eve{left:auto;right:25%;width:52%;bottom:256px;padding:0 16px 0 0;color:var(--ink);text-align:right}
+ .eve .num{font-size:68px;color:var(--warm)}
+ .rest{bottom:38px;max-width:66%;color:var(--mute)}
+}
+@media(max-width:480px){.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.need .num{font-size:50px}.need span{font-size:14px;max-width:11ch}.hero p{font-size:17px}}
+</style>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="txt">
+   <h1>Свой отдел продаж нужен. Подрядчика оставить на запуски</h1>
+   <p>У подрядчика набирается 57 часов активности в день при нужных 48, но первого ответа клиент ждёт 8 часов 40 минут. Дело не в числе людей: поток приходит вечером, а смена под него не выстроена.</p>
+   <ul class="need">
+    <li><div class="num">7</div><span>менеджеров в смене</span></li>
+    <li><div class="num">10</div><span>базовый штат, график 5/2</span></li>
+    <li><div class="num">12</div><span>с резервом на отпуска и болезни</span></li>
+   </ul>
+   <button class="cta" type="button" data-open>Показать рекомендацию</button>
+  </div>
+ </div>
+ <div class="day" role="img" aria-label="64 процента контактов приходят с 18:30 до 22:30, в среднем 28 в час. Остальные 36 процентов растянуты на 20 часов, примерно 3 в час.">
+  <div class="low"></div>
+  <div class="tower"></div>
+  <div class="eve"><div class="num">64%</div><span>контактов приходят с&nbsp;18:30 до&nbsp;22:30, в&nbsp;августе это 28 в&nbsp;час</span></div>
+  <div class="rest">Остальные 36% растянуты на 20 часов, в среднем 3 в час</div>
+ </div>
+ <div class="hours" aria-hidden="true"><span style="left:25%">6:00</span><span style="left:50%">12:00</span><span style="left:77.08%">18:30</span><span style="left:93.75%">22:30</span></div>
+</header>
+
+<main>
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;align-content:start;margin:0}
+.kpi dt{font-size:15px;color:var(--mute);line-height:1.35;min-height:2.7em;display:flex;align-items:end}
+.kpi dd{margin:4px 0 0}
+.kpi .num{font-size:60px}
+.kpi small{font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cols h3,.spd h3{font-size:16px;font-weight:600;margin:0 0 14px}
+.bars{display:flex;align-items:end;gap:10px;height:230px;border-bottom:2px solid var(--ink)}
+.bars button{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;height:100%;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-size:18px}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--dim);transition:background .2s}
+.bars button[aria-pressed=true] i{background:var(--c)}
+.mon{display:flex;gap:10px;font-size:15px;margin-top:8px}.mon span{flex:1;text-align:center}
+.launch{margin-top:48px;border-top:2px solid var(--ink);padding-top:24px}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 18px;align-items:center;margin-top:14px}
+.track{display:flex;align-items:center;gap:10px}
+.track i{height:26px;border-radius:0 4px 4px 0;background:var(--warm);transition:width .35s;flex:none}
+.track b{white-space:nowrap}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.bars{height:180px}}
+@media(max-width:480px){.cols{gap:20px}.kpi .num{font-size:50px}.bars{gap:6px}.mon{gap:6px;font-size:14px}}
+</style>
+<section id="flow"><div class="wrap">
+ <div class="head"><h2>Поток за лето вырос почти вдвое</h2>
+  <fieldset class="seg" id="months"><legend class="vh">Период</legend>
+   <input type="radio" name="m" id="m0" value="0"><label for="m0">Июнь</label>
+   <input type="radio" name="m" id="m1" value="1"><label for="m1">Июль</label>
+   <input type="radio" name="m" id="m2" value="2" checked><label for="m2">Август</label>
+  </fieldset></div>
+ <div class="flow">
+  <dl class="kpi" aria-live="polite">
+   <div><dt>Новых тёплых контактов в день</dt><dd><div class="num" id="kW"></div><small id="kWd"></small></dd></div>
+   <div><dt>Горячих заявок в день</dt><dd><div class="num" id="kH"></div><small id="kHd"></small></dd></div>
+   <div><dt>Тёплых контактов на одну горячую заявку</dt><dd><div class="num" id="kR"></div></dd></div>
+   <div><dt>Из них приходят вечером, с 18:30 до 22:30</dt><dd><div class="num" id="kE"></div><small>в день</small></dd></div>
+  </dl>
+  <div class="cols">
+   <div><h3>Тёплые контакты в день</h3><div class="bars" id="bW" style="--c:var(--warm);--dim:var(--warm-dim)"></div><div class="mon"><span>Июнь</span><span>Июль</span><span>Авг</span></div></div>
+   <div><h3>Горячие заявки в день</h3><div class="bars" id="bH" style="--c:var(--hot);--dim:var(--hot-dim)"></div><div class="mon"><span>Июнь</span><span>Июль</span><span>Авг</span></div></div>
+  </div>
+ </div>
+ <div class="launch">
+  <p><b>Запуск ломает обычный график.</b> <span id="lTxt"></span> Пик держится около двух дней, горячих заявок бывает до 86 за день.</p>
+  <div id="lRows"></div>
+ </div>
+</div></section>
+
+<style>
+.dark{background:var(--soft)}
+.spd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
+.big{font-size:clamp(64px,9vw,112px);color:var(--bad)}
+.pct{margin-top:26px}
+.pct div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:16px}
+.pct div b{font-size:20px;flex:none}
+.pct u{display:block;height:10px;border-radius:5px;background:#fff;margin-top:6px;overflow:hidden}
+.pct u i{display:block;height:100%;background:var(--warm)}
+.cmp{display:grid;gap:14px}
+.cmp>div{display:grid;gap:4px}
+.cmp i{display:flex;align-items:center;height:54px;border-radius:0 4px 4px 0;background:var(--warm);color:#fff;font-style:normal;font-weight:600;padding-left:14px}
+.cmp .n i{background:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px;margin:34px 0 0;border-top:2px solid var(--ink);padding-top:22px}
+.facts .num{font-size:38px}.facts dt{font-size:15px;color:var(--mute);line-height:1.3;margin-top:4px}.facts dd{margin:0}.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:820px){.spd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.facts{grid-template-columns:1fr 1fr}}
+</style>
+<section class="dark" id="speed"><div class="wrap">
+ <div class="head"><h2>Часов хватает, ответов вовремя нет</h2></div>
+ <div class="spd">
+  <div>
+   <div class="num big">8 ч 40 мин</div>
+   <p>медиана первого касания</p>
+   <div class="pct">
+    <div><span>Получают ответ за 15 минут</span><b>6%</b></div><u><i style="width:6%"></i></u>
+    <div><span>Получают ответ за 3 рабочих часа</span><b>34%</b></div><u><i style="width:34%"></i></u>
+    <div><span>Входящих, где сначала отвечает только автоматика</span><b>65%</b></div><u><i style="width:65%"></i></u>
+   </div>
+  </div>
+  <div>
+   <h3>Часов в день на всю смену</h3>
+   <div class="cmp">
+    <div><i style="width:100%">57 ч</i><span class="mute">зафиксировано у подрядчика: 9,2 менеджера по 6,2 часа</span></div>
+    <div class="n"><i style="width:84%">48 ч</i><span class="mute">полезной работы требует текущий поток</span></div>
+   </div>
+   <dl class="facts">
+    <div><dt>менеджеров в штате подрядчика</dt><dd class="num">12</dd></div>
+    <div><dt>в среднем в смене</dt><dd class="num">9,2</dd></div>
+    <div><dt>попыток звонка на менеджера в день</dt><dd class="num">96</dd></div>
+    <div><dt>сообщений на менеджера в день</dt><dd class="num">118</dd></div>
+    <div><dt>минут на телефоне в день, с гудками</dt><dd class="num">128</dd></div>
+    <div><dt>часа активности на менеджера в день</dt><dd class="num">6,2</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.fun{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:230px minmax(0,1fr) 170px;gap:6px 20px;align-items:center}
+.step .t{height:58px;background:var(--fd);border-radius:4px;overflow:hidden}
+.step .t i{display:flex;align-items:center;height:100%;background:var(--fc);border-radius:4px;transition:width .4s}
+.step .v{font-size:20px;white-space:nowrap}.step .v small{display:block;font-size:14px;color:var(--mute);white-space:normal;line-height:1.3}
+.say{margin-top:32px;font-size:19px}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr) auto}.step .n{grid-column:1}.step .v{grid-column:2;grid-row:1;text-align:right}.step .t{grid-column:1/-1;height:38px}.step .v small{display:inline;margin-left:8px}}
+@media(max-width:480px){.step .v small{display:block;margin:0}}
+</style>
+<section id="funnel"><div class="wrap">
+ <div class="head"><h2>Горячая заявка оплачивается в шесть раз чаще</h2>
+  <fieldset class="seg" id="kinds"><legend class="vh">Воронка</legend>
+   <input type="radio" name="f" id="f0" value="w" checked><label for="f0">Тёплые контакты</label>
+   <input type="radio" name="f" id="f1" value="h"><label for="f1">Горячие заявки</label>
+  </fieldset></div>
+ <div class="fun" id="fun" aria-live="polite"></div>
+ <p class="say" id="funSay"></p>
+</div></section>
+
+<style>
+.calc{background:var(--warm);color:#fff}
+.calc .seg{border-color:#fff}.calc .seg label+input+label{border-color:#fff}
+.calc .seg input:checked+label{background:#fff;color:var(--warm)}
+.calc .seg input:focus-visible+label,.calc :focus-visible{outline-color:#fff}
+.ctrl{display:flex;flex-wrap:wrap;gap:20px 40px}
+.ctrl fieldset+fieldset{margin:0}
+.ctrl .g>span{display:block;margin-bottom:8px;font-size:15px}
+.slide{margin-top:36px}
+.slide label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:19px}
+.slide output{font-size:96px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:6px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.32) var(--p))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.32) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#111;border:4px solid #fff}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#111;border:4px solid #fff}
+.ends{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.ends span{flex:none}
+#need{min-height:44px;padding:8px 18px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;cursor:pointer}
+#need:not(:disabled):hover{background:#fff;color:var(--warm)}#need:disabled{border-color:transparent;cursor:default}
+.team{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:20px}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}
+.ppl svg{width:30px;height:38px;overflow:visible}
+.ppl path{stroke-width:2;stroke:var(--warm);fill:var(--warm)}.ppl .o path{fill:#fff;stroke:var(--ink)}.ppl .x path{fill:#fff;stroke:var(--bad);stroke-dasharray:4 3}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px;font-size:15px}
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;margin-top:36px;background:#fff;color:var(--ink);border-radius:12px;padding:clamp(20px,3vw,36px)}
+.stat{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:22px;color:#fff;border-radius:8px;padding:10px 18px}
+.stat[data-s=bad]{background:var(--bad)}.stat[data-s=ok]{background:var(--ok)}.stat[data-s=rest]{background:var(--rest)}
+.res p{margin-top:16px}
+.load{margin-top:22px}.load u{position:relative;display:block;height:22px;border-radius:4px;background:#e6e6e6;overflow:hidden;margin-top:8px}
+.load u i{position:absolute;inset:0 auto 0 0;transition:width .25s}
+.load u::after{content:"";position:absolute;left:66.6%;top:0;bottom:0;width:3px;background:var(--ink)}
+.load div{display:flex;justify-content:space-between;gap:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;margin:0;align-content:start}
+.out .num{font-size:52px}.out dt{font-size:15px;color:var(--mute);line-height:1.3;margin-top:4px}.out dd{margin:0}.out div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.note{margin-top:24px;font-size:15px;max-width:80ch}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}.slide output{font-size:76px}}
+@media(max-width:480px){.calc .seg label{padding:8px 12px;font-size:15px}.out .num{font-size:44px}}
+</style>
+<section class="calc" id="staff"><div class="wrap">
+ <div class="head"><h2>Сколько менеджеров нужно в смене</h2></div>
+ <div class="ctrl">
+  <div class="g"><span>Какой день считаем</span><fieldset class="seg" id="days"><legend class="vh">Тип дня</legend>
+   <input type="radio" name="d" id="d0" value="0" checked><label for="d0">Обычный</label>
+   <input type="radio" name="d" id="d1" value="1"><label for="d1">Запуск</label>
+   <input type="radio" name="d" id="d2" value="2"><label for="d2">Пик</label>
+  </fieldset></div>
+  <div class="g" id="lg" hidden><span>Запусков в месяц, наше допущение</span><fieldset class="seg" id="launches"><legend class="vh">Запусков в месяц</legend>
+   <input type="radio" name="l" id="l1" value="1"><label for="l1">1</label>
+   <input type="radio" name="l" id="l2" value="2" checked><label for="l2">2</label>
+   <input type="radio" name="l" id="l3" value="3"><label for="l3">3</label>
+   <input type="radio" name="l" id="l4" value="4"><label for="l4">4</label>
+  </fieldset></div>
+ </div>
+ <div class="slide">
+  <label for="mgr"><output class="num" id="mgrOut" for="mgr"></output> <span>менеджеров в смене</span></label>
+  <input type="range" id="mgr" min="4" max="30" step="1" value="7">
+  <div class="ends"><span>4</span><button type="button" id="need"></button><span>30</span></div>
+ </div>
+ <div class="res" aria-live="polite">
+  <div>
+   <div class="stat" id="stat"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="ico"/></svg><span id="statT"></span></div>
+   <p id="statP"></p>
+   <div class="load"><div><span>Загрузка одного менеджера</span><b id="loadT"></b></div><u><i id="loadB"></i></u><div class="mute"><span>0%</span><span>черта: 100%, 7 часов</span></div></div>
+  </div>
+  <dl class="out">
+   <div><dt>часов работы на человека за смену</dt><dd class="num" id="oH"></dd></div>
+   <div><dt>контактов на человека в день</dt><dd class="num" id="oC"></dd></div>
+   <div><dt id="oBt">базовый штат при таком графике</dt><dd class="num" id="oB"></dd></div>
+   <div><dt id="oRt"></dt><dd class="num" id="oR"></dd></div>
+  </dl>
+  <div class="team"><div class="ppl" id="ppl" aria-hidden="true"></div><div class="key" id="key"></div></div>
+ </div>
+ <p class="note" id="calcNote"></p>
+</div></section>
+
+<style>
+.rec .lead{font-size:clamp(19px,2vw,22px);margin:22px 0 28px}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.panel>div{overflow:hidden;visibility:hidden}
+.panel.on{grid-template-rows:1fr}.panel.on>div{visibility:visible}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;padding-top:40px}
+.why h3,.plan h3,.risk h3{font-size:20px;line-height:1.25;font-weight:600;margin:0 0 8px}
+.why p,.plan p{font-size:16px}
+.plan{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.plan li{background:var(--soft);padding:22px;display:flex;flex-direction:column;gap:14px}
+.plan .share{display:flex;height:44px;font-size:15px;font-weight:600;border-radius:4px;overflow:hidden}
+.plan .share span{display:flex;align-items:center;padding-left:10px;background:var(--warm);color:#fff;white-space:nowrap}
+.plan .share em{flex:1;display:flex;align-items:center;padding-left:10px;font-style:normal;background:#fff;border:2px solid var(--ink);white-space:nowrap}
+.plan .go{margin-top:auto;font-size:15px;border-top:1px solid #b5b9dd;padding-top:12px}
+.risk{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.risk ul{margin:0;padding-left:20px}.risk li{margin-top:8px}
+footer{border-top:2px solid var(--ink);padding-block:26px 40px;font-size:15px;color:var(--mute)}
+footer a{color:var(--ink)}
+@media(max-width:900px){.why,.plan,.risk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="rec" id="rec"><div class="wrap">
+ <h2>Переходить, но через мост, а не за один день</h2>
+ <p class="lead">Собрать свой отдел из 12 человек на обычный поток с упором на вечер. Подрядчика оставить на дни запуска, пока своя команда набирает базу и методику.</p>
+ <button class="cta" type="button" id="recBtn" aria-expanded="false" aria-controls="panel" data-toggle>Показать рекомендацию</button>
+ <div class="panel" id="panel"><div>
+  <div class="why">
+   <div><h3>База и методика останутся в компании</h3><p>История обращений, скрипты, разбор возражений и технология продаж станут своими наработками. Их можно улучшать от запуска к запуску и не начинать заново при смене подрядчика.</p></div>
+   <div><h3>Смену можно поставить под вечер</h3><p>С 18:30 до 22:30 приходит 64% контактов. На это окно падает около 31 часа работы, семь человек закроют 28. Поэтому горячие заявки берём первыми, а остаток тёплых переносим на утро.</p></div>
+   <div><h3>Запуск своими силами не закрыть</h3><p>В средний день запуска нужно 17 человек в смене: 7 своих и 10 от подрядчика. На пике нужно 27. Держать такой штат ради двух дней незачем.</p></div>
+  </div>
+  <ol class="plan">
+   <li><h3>1. Собрать основу</h3><div class="share"><em>Подрядчик ведёт поток</em></div><p>Забрать в свою CRM базу и историю обращений. Записать скрипты и правила. Нанять руководителя и первых менеджеров.</p><p class="go"><b>Дальше, когда</b> база и скрипты у нас, а первая смена по ним обучена.</p></li>
+   <li><h3>2. Взять вечер и горячие заявки</h3><div class="share"><span style="width:64%">Свои: вечер, 64%</span><em>Подрядчик</em></div><p>Своя смена выходит на вечернее окно и отвечает на горячие заявки первой. Подрядчик ведёт остальное.</p><p class="go"><b>Дальше, когда</b> больше половины горячих заявок получают ответ за 15 минут. Сейчас по всем обращениям таких 6%.</p></li>
+   <li><h3>3. Вести весь обычный поток</h3><div class="share"><span style="width:100%">Свои: весь обычный поток</span></div><p>Штат 12 человек, 7 в смене каждый день. Подрядчик подключается по календарю запусков и работает по нашим скриптам в нашей CRM.</p><p class="go"><b>Следим за</b> временем первого ответа и долей полной оплаты за 14 дней.</p></li>
+  </ol>
+  <div class="risk">
+   <div><h3>Что может пойти не так</h3><ul><li>Подрядчик сбавит темп, узнав о переходе. Сохраняем за ним запуски.</li><li>Поток вырастет ещё. Восьмой человек в смене снизит загрузку с 98% до 86%.</li><li>Вечерняя смена выгорит. Чередуем вечера и считаем их при найме.</li></ul></div>
+   <div><h3>Чего нет в данных</h3><ul><li>Стоимости обоих вариантов, поэтому вывод построен на скорости и контроле, а не на экономии.</li><li>Частоты запусков. Для расчёта взяли 2 в месяц по 2 дня, число можно поменять в калькуляторе.</li><li>Причин, по которым уходят клиенты. Их даст своя CRM.</li></ul></div>
+  </div>
+ </div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>Данные вымышлены для тестового задания, период с июня по август 2026. Штат посчитан для графика 5/2. Среднее за месяц считаем потоком обычного дня, без запусков.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), f=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const W=[92,127,176], H=[9,14,18], M=['июне','июле','августе'];
+const WORK=48, USE=7, PER=WORK/W[2];                       // часы работы на один контакт, по августу
+const on=(name,fn)=>document.querySelectorAll(`[name=${name}]`).forEach(e=>e.addEventListener('change',fn));
+const val=name=>document.querySelector(`[name=${name}]:checked`).value;
+
+/* Поток */
+const cols=(id,a,max)=>$(id).innerHTML=a.map((v,i)=>`<button type="button" data-m="${i}" aria-label="${['Июнь','Июль','Август'][i]}: ${v}">${v}<i style="height:${v/max*84}%"></i></button>`).join('');
+cols('bW',W,176);cols('bH',H,18);
+const grow=(a,m)=>m?`+${f((a[m]/a[0]-1)*100)}% к июню`:'начало периода';
+function flow(){
+ const m=+val('m');
+ $('kW').textContent=W[m];$('kH').textContent=H[m];$('kR').textContent=f(W[m]/H[m],1);$('kE').textContent=f(W[m]*.64);
+ $('kWd').textContent=grow(W,m);$('kHd').textContent=grow(H,m);
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+ $('lTxt').textContent=`В день запуска контактов в ${f(420/W[m],1)} раза больше, чем обычно в ${M[m]}.`;
+ $('lRows').innerHTML=[[`Обычный день в ${M[m]}`,W[m]],['День запуска, среднее',420],['День запуска, пик',690]].map(([n,v])=>`<div class="row"><span>${n}</span><div class="track"><i style="width:calc((100% - 60px)*${v/690})"></i><b>${v}</b></div></div>`).join('');
+}
+on('m',flow);
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{$('m'+b.dataset.m).checked=true;flow()}));
+
+/* Воронка */
+const F={w:{n:'Тёплые контакты',v:[100,64,18,7],c:'--warm',d:'--soft',s:'Больше всего тёплых контактов теряется между диалогом и заказом: до заказа доходят 28 из 100 начавших разговор. Здесь и нужна своя методика продаж.'},
+ h:{n:'Горячие заявки',v:[100,82,61,43],c:'--hot',d:'--hbg',s:'Горячие заявки держатся на каждом шаге, полностью платят 43 из 100. Поэтому быстрый ответ в первую очередь должны получать они.'}};
+document.documentElement.style.setProperty('--hbg','#fdf1e0');
+function funnel(){
+ const k=F[val('f')],N=[k.n,'Начали диалог','Оформили заказ или внесли деньги','Полностью оплатили за 14 дней'],b=$('fun');
+ b.style.setProperty('--fc',`var(${k.c})`);b.style.setProperty('--fd',`var(${k.d})`);
+ b.innerHTML=k.v.map((v,i)=>`<div class="step"><span class="n">${N[i]}</span><div class="t"><i style="width:${v}%"></i></div><div class="v"><b>${v}</b><small>${i?f(v/k.v[i-1]*100)+'% от прошлого шага':'из 100'}</small></div></div>`).join('');
+ $('funSay').textContent=k.s;
+}
+on('f',funnel);
+
+/* Штат */
+const D=[{n:'обычный день',c:176},{n:'средний день запуска',c:420},{n:'пик запуска',c:690}];
+const ICO={bad:'M11 3v10M11 18v.5',ok:'M3 12l5 5L19 5',rest:'M11 4v14M4 11h14'};
+const OWN=7, MAN='<path d="M15 2a7 7 0 1 1 0 14a7 7 0 0 1 0-14ZM3 37v-6a9 9 0 0 1 9-9h6a9 9 0 0 1 9 9v6Z"/>';
+let needN=7;
+function staff(){
+ const n=+$('mgr').value,k=+val('d'),d=D[k],work=d.c*PER,h=work/n,load=h/USE,need=needN=Math.ceil(work/USE-1e-9);
+ const s=load>1?'bad':load>=.85?'ok':'rest',base=Math.ceil(n*7/5),own=k?Math.min(n,OWN):n,out=n-own,miss=Math.max(0,need-n),l=+val('l');
+ $('mgrOut').textContent=n;$('mgr').style.setProperty('--p',(n-4)/26*100+'%');$('lg').hidden=!k;
+ $('need').textContent=n===need?'Столько и нужно':`Нужно ${need}, поставить`;$('need').disabled=n===need;
+ $('stat').dataset.s=s;$('ico').setAttribute('d',ICO[s]);$('statT').textContent={bad:'Дефицит',ok:'Баланс',rest:'Резерв'}[s];
+ const gap=Math.abs(work-n*USE);
+ $('statP').textContent={bad:`Работы на ${f(work)} ч, смена закроет ${n*USE} ч. Без ответа останется ${f(gap)} ч работы в день.`,
+  ok:`Работы на ${f(work)} ч, смена закрывает ${n*USE} ч. Запас ${f(gap)} ч.`,
+  rest:`Работы на ${f(work)} ч, смена закрывает ${n*USE} ч. Свободно ${f(gap)} ч в день.`}[s];
+ $('loadT').textContent=f(load*100)+'%';$('loadB').style.cssText=`width:${Math.min(load/1.5*100,100)}%;background:var(--${s==='rest'?'rest':s})`;
+ $('oH').textContent=f(h,1);$('oC').textContent=f(d.c/n);
+ $('oB').textContent=k?out:base;$('oBt').textContent=k?'менеджеров подрядчика в смене':'базовый штат при графике 5/2';
+ $('oR').textContent=k?out*2*l:Math.ceil(base*1.2-1e-9);$('oRt').textContent=k?`смен подрядчика в месяц: запусков ${l}, каждый по 2 дня`:'штат с резервом 20% на отпуска и болезни';
+ $('ppl').innerHTML=[['',own],['o',out],['x',miss]].map(([c,q])=>`<svg viewBox="0 0 30 39" class="${c}">${MAN}</svg>`.repeat(q)).join('');
+ $('key').innerHTML=[['Свои',own],['Подрядчик, белые фигуры',out],['Не хватает, красный пунктир',miss]].filter(x=>x[1]).map(x=>`<span>${x[0]}: <b>${x[1]}</b></span>`).join('');
+ $('calcNote').textContent=k?`Как считали: в августе 48 часов работы приходятся на 176 контактов, это около 16 минут на контакт. ${d.c} контактов дают ${f(work)} часов, при 7 часах за смену нужно ${need} человек. Своих в смене 7, остальных даёт подрядчик. Частоты запусков в данных нет, это допущение.`
+  :'Как считали: 48 часов работы в день, 7 полезных часов за смену, 7 дней в неделю, график 5/2. Дефицит: загрузка выше 100%, баланс: от 85 до 100%, резерв: ниже 85%.';
+}
+$('mgr').addEventListener('input',staff);on('d',staff);on('l',staff);
+$('need').addEventListener('click',()=>{$('mgr').value=needN;staff();$('mgr').focus()});
+
+/* Рекомендация */
+const btn=$('recBtn'),panel=$('panel');
+function show(open){panel.classList.toggle('on',open);btn.setAttribute('aria-expanded',open);btn.textContent=open?'Скрыть рекомендацию':'Показать рекомендацию'}
+btn.addEventListener('click',()=>show(!panel.classList.contains('on')));
+document.querySelector('[data-open]').addEventListener('click',()=>{show(true);$('rec').scrollIntoView();btn.focus({preventScroll:true})});
+
+document.querySelector('#nav a[href="#rec"]').addEventListener('click',()=>show(true));
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.hash));
+let cur=null;
+function spy(){
+ const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+ let i=0;secs.forEach((e,j)=>{if(e.getBoundingClientRect().top<innerHeight*.35)i=j});if(end)i=secs.length-1;
+ if(i===cur)return;cur=i;
+ links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const u=$('nav'),a=links[i];u.scrollLeft=a.offsetLeft-u.offsetLeft-(u.clientWidth-a.offsetWidth)/2;
+}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+
+flow();funnel();staff();spy();
+}
+</script>
+</body>
+</html>
